@@ -1,0 +1,162 @@
+/* MTO PICT — fonctionnement du site (pas besoin de modifier ce fichier) */
+(async () => {
+  const app = document.getElementById('app');
+  /* ----- Chargement du contenu (géré depuis /admin) ----- */
+  let DATA = null;
+  for (const u of ['/api/projets', 'data/projets.json']) {
+    try { const r = await fetch(u, {cache: 'no-store'}); if (r.ok) { DATA = await r.json(); break; } } catch (e) {}
+  }
+  if (!DATA) { app.innerHTML = '<p style="padding:60px 20px;text-align:center;color:#8a8a8a">Impossible de charger les projets. Rechargez la page.</p>'; return; }
+  const SITE = DATA.site, PROJETS = (DATA.projets || []).filter(p => p.cover && p.photos && p.photos.length);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const igUrl = 'https://instagram.com/' + encodeURIComponent(SITE.instagram);
+
+  /* ----- Pied de page & menu ----- */
+  document.getElementById('footLine').innerHTML =
+    `© ${new Date().getFullYear()} ${esc(SITE.nom)} · <a href="${igUrl}" target="_blank" rel="noopener">Instagram @${esc(SITE.instagram)}</a>`;
+  document.getElementById('menuIg').innerHTML =
+    `<a href="${igUrl}" target="_blank" rel="noopener" style="font:15px var(--sans);text-transform:none">@${esc(SITE.instagram)}</a>`;
+  document.getElementById('toTop').addEventListener('click', e => { e.preventDefault(); window.scrollTo({top: 0}); });
+
+  /* ----- Vues ----- */
+  const ph = x => typeof x === 'string' ? {src: x, legende: ''} : x;
+  const yr = p => p.annee ? `<i>${esc(p.annee)}</i>` : '';
+  const card = p => `
+    <a class="card-wrap rv" href="#${esc(p.slug)}">
+      <span class="card">
+        <img src="${esc(p.cover)}" alt="${esc(p.titre)}" loading="lazy" style="object-position:${esc(p.cadrage || '50% 50%')}">
+        <span class="card-t"><b>${esc(p.titre)}</b>${yr(p)}</span>
+      </span>
+      <span class="card-cap"><b>${esc(p.titre)}</b>${yr(p)}</span>
+    </a>`;
+
+  const viewWork = () => `<section class="wrap"><h1 class="sr" style="position:absolute;left:-9999px">Travail</h1>
+    <div class="grid">${PROJETS.map(card).join('')}</div></section>`;
+
+  const viewProject = p => {
+    const i = PROJETS.indexOf(p);
+    const others = [PROJETS[(i + 1) % PROJETS.length], PROJETS[(i + 2) % PROJETS.length]].filter(o => o !== p);
+    return `<section class="wrap">
+      <header class="p-head rv">
+        <h1>${esc(p.titre)}</h1>${p.annee ? `<span class="yr">${esc(p.annee)}</span>` : ''}
+        ${p.texte ? `<p>${esc(p.texte)}</p>` : ''}
+      </header>
+      <div class="gal" id="gal">${p.photos.map(ph).map((f, k) =>
+        `<figure data-k="${k}"><img src="${esc(f.src)}" alt="${esc(f.legende || p.titre + ' — photo ' + (k + 1))}" ${k > 1 ? 'loading="lazy"' : ''}>${f.legende ? `<figcaption>${esc(f.legende)}</figcaption>` : ''}</figure>`).join('')}
+      </div>
+      <a class="back" href="#travail">← Tous les projets</a>
+      ${others.length ? `<div class="next"><h2>Autres projets</h2><div class="grid">${others.map(card).join('')}</div></div>` : ''}
+    </section>`;
+  };
+
+  const viewContact = () => `<section class="wrap">
+    <div class="contact">
+      <div class="rv">
+        <h1>Contact</h1>
+        <p class="lead">Soirées, artistes, shootings privés&nbsp;: racontez-moi votre projet et je vous réponds rapidement.</p>
+        <ul class="info">
+          <li><span>E-mail</span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>
+          <li><span>Instagram</span><a href="${igUrl}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a></li>
+          <li><span>Zone</span>${esc(SITE.ville)}</li>
+        </ul>
+      </div>
+      <form id="cform" class="rv" novalidate>
+        <div class="row">
+          <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+          <label>E-mail<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>Type de demande
+          <select id="f-type" name="type">
+            <option>Soirée / club</option><option>Artiste / promo</option>
+            <option>Shooting privé</option><option>Événement</option><option>Autre</option>
+          </select>
+        </label>
+        <label>Date souhaitée (facultatif)<input id="f-date" name="date" type="date"></label>
+        <label>Message<textarea id="f-msg" name="message" required></textarea></label>
+        <button class="btn" type="submit">Envoyer</button>
+        <p class="note" id="fnote" aria-live="polite"></p>
+      </form>
+    </div></section>`;
+
+  /* ----- Galerie : photos verticales par deux ----- */
+  const layoutGallery = async () => {
+    const figs = [...document.querySelectorAll('#gal figure')];
+    await Promise.all(figs.map(f => { const im = f.firstElementChild;
+      return im.complete && im.naturalWidth ? 0 : new Promise(r => { im.onload = im.onerror = r; }); }));
+    let run = [];
+    const flush = () => { run.forEach(f => f.classList.add('tall'));
+      if (run.length % 2) { const last = run[run.length - 1]; last.classList.remove('tall'); last.classList.add('solo'); } run = []; };
+    figs.forEach(f => { const im = f.firstElementChild;
+      if (im.naturalHeight > im.naturalWidth * 1.05) run.push(f); else flush(); });
+    flush();
+  };
+
+  /* ----- Apparition au défilement ----- */
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'})
+    : null;
+  const reveal = () => document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* ----- Routeur ----- */
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const proj = PROJETS.find(p => p.slug === h);
+    let page = 'travail';
+    if (proj) { app.innerHTML = viewProject(proj); page = proj.slug; layoutGallery(); bindGallery(proj); document.title = proj.titre + ' — ' + SITE.nom; }
+    else if (h === 'contact') { app.innerHTML = viewContact(); page = 'contact'; bindForm(); document.title = 'Contact — ' + SITE.nom; }
+    else { app.innerHTML = viewWork(); document.title = SITE.nom + ' — Photographe'; }
+    document.querySelectorAll('[data-link]').forEach(a => a.classList.toggle('on', a.dataset.link === page));
+    closeMenu();
+    window.scrollTo({top: 0, behavior: 'instant'});
+    reveal();
+  };
+
+  /* ----- Menu mobile ----- */
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  const closeMenu = () => { menu.hidden = true; burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  burger.addEventListener('click', () => {
+    const open = menu.hidden; menu.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.addEventListener('click', e => { if (e.target.closest('a[data-link]')) closeMenu(); });
+
+  /* ----- Visionneuse ----- */
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+  let list = [], idx = 0, lastFocus = null;
+  const show = i => { idx = (i + list.length) % list.length; const f = list[idx]; lbImg.src = f.src; lbImg.alt = f.legende || '';
+    lbCount.textContent = (f.legende ? f.legende + ' · ' : '') + (idx + 1) + ' / ' + list.length; };
+  const openLb = (photos, i) => { list = photos; lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); };
+  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus(); };
+  const bindGallery = p => document.getElementById('gal').addEventListener('click', e => {
+    const f = e.target.closest('figure'); if (f) openLb(p.photos.map(ph), +f.dataset.k); });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.hidden) { if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); }
+    else if (e.key === 'Escape' && !menu.hidden) closeMenu();
+  });
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
+
+  /* ----- Formulaire de contact (ouvre la messagerie) ----- */
+  const bindForm = () => {
+    const f = document.getElementById('cform'), note = document.getElementById('fnote');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const nom = f.nom.value.trim(), mail = f.email.value.trim(), msg = f.message.value.trim();
+      [[f.nom, nom], [f.email, /\S+@\S+\.\S+/.test(mail)], [f.message, msg]].forEach(([el, ok]) => el.classList.toggle('err', !ok));
+      if (!nom || !/\S+@\S+\.\S+/.test(mail) || !msg) { note.textContent = 'Merci de remplir votre nom, un e-mail valide et votre message.'; return; }
+      const subject = `[${f.type.value}] Demande de ${nom}`;
+      const body = `${msg}\n\n—\nNom : ${nom}\nE-mail : ${mail}\nType : ${f.type.value}${f.date.value ? '\nDate souhaitée : ' + f.date.value : ''}`;
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note.textContent = `Votre messagerie va s'ouvrir avec le message prêt. Si rien ne s'ouvre, écrivez directement à ${SITE.email}.`;
+    });
+  };
+
+  window.addEventListener('hashchange', route);
+  route();
+})();

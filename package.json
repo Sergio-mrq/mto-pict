@@ -1,0 +1,13 @@
+{
+  "name": "mto-pict",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "mot-de-passe": "wrangler secret put ADMIN_PASSWORD",
+    "creer-stockage": "wrangler r2 bucket create mto-pict-photos",
+    "local": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

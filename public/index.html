@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTO PICT — Photographe</title>
+<meta name="description" content="MTO PICT — photographe d'artistes en club et shootings privés. Portfolio.">
+<meta property="og:title" content="MTO PICT — Photographe">
+<meta property="og:description" content="Photographe d'artistes en club et shootings privés.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Oswald:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#travail" data-link="travail">Travail</a>
+    <a href="#contact" data-link="contact">Contact</a>
+  </nav>
+
+  <a class="logo" href="#travail" aria-label="MTO PICT — accueil">
+    <span class="logo-l1">M</span>
+    <span class="logo-v">MTO PICT · PHOTOGRAPHIE</span>
+    <span class="logo-l2">P</span>
+  </a>
+
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <a href="#travail" data-link="travail">Travail</a>
+  <a href="#contact" data-link="contact">Contact</a>
+  <p class="menu-ig" id="menuIg"></p>
+</div>
+
+<main id="app" tabindex="-1">
+  <noscript><p style="padding:40px;text-align:center">Activez JavaScript pour voir le portfolio.</p></noscript>
+</main>
+
+<footer class="foot">
+  <a href="#" id="toTop" class="totop">↑ Retour en haut</a>
+  <p class="foot-line" id="footLine"></p>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo en grand">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Photo précédente">‹</button>
+  <figure class="lb-fig"><img id="lbImg" alt=""></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Photo suivante">›</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

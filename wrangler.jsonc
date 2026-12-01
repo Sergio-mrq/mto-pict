@@ -1,0 +1,14 @@
+{
+  // Nom du Worker = adresse mto-pict.<ton-compte>.workers.dev
+  "name": "mto-pict",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "r2_buckets": [
+    { "binding": "BUCKET", "bucket_name": "mto-pict-photos" }
+  ]
+}
