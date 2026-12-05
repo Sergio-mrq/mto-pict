@@ -98,7 +98,9 @@ a.cb:hover .cb-tx u{color:#fff}
 .contact .lead{font-size:18px;color:#d8d8d8;max-width:30em;margin:0 0 36px}
 .info{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .info li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.info span{color:var(--mute)}
+.info span{color:var(--mute);display:inline-flex;align-items:center;gap:10px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.ico .fill{fill:#fff;stroke:none}
 .info a{border-bottom:1px solid #555}.info a:hover{border-color:#fff}
 form{display:grid;gap:18px;align-content:start}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}

@@ -118,6 +118,7 @@ async function readData(env, origin) {
   data.site = data.site || {};
   for (const [k, v] of Object.entries(seed.site || {})) if (!(k in data.site)) data.site[k] = v;
   if (!Array.isArray(data.collabs)) data.collabs = seed.collabs || [];
+  if (data.site.ville === 'Paris & alentours') data.site.ville = seed.site.ville; // ancien texte provisoire
   return data;
 }
 

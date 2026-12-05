@@ -74,10 +74,10 @@
         <h1>Contact</h1>
         <p class="lead">Concerts, showcases, shootings, covers&nbsp;: racontez-moi votre projet et je vous réponds rapidement.</p>
         <ul class="info">
-          <li><span>E-mail</span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>
-          <li><span>Instagram</span><a href="${igUrl}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a></li>
-          ${SITE.whatsapp ? `<li><span>WhatsApp</span><a href="${esc(waUrl(SITE.whatsapp))}" target="_blank" rel="noopener">${esc(SITE.whatsapp)}</a></li>` : ''}
-          <li><span>Zone</span>${esc(SITE.ville)}</li>
+          <li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>E-mail</span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>
+          <li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg>Instagram</span><a href="${igUrl}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a></li>
+          ${SITE.whatsapp ? `<li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.3-4.2A8.6 8.6 0 1 1 8 19.3z"/><path class="fill" d="M9.1 7.6c.3-.1.6 0 .7.3l.8 1.8c.1.3 0 .5-.1.7l-.6.7c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.4.3.7-.3 1-1.2 1.7-2.2 1.6-3.3-.4-6.3-3.4-6.7-6.7-.1-1 .6-1.9 1.6-2.2z"/></svg>WhatsApp</span><a href="${esc(waUrl(SITE.whatsapp))}" target="_blank" rel="noopener">${esc(SITE.whatsapp)}</a></li>` : ''}
+          <li><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Zone</span>${esc(SITE.ville)}</li>
         </ul>
       </div>
       <form id="cform" class="rv" novalidate>
