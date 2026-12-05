@@ -67,14 +67,16 @@
     <div class="collabs">${COLLABS.map(collabCard).join('')}</div>
   </section>`;
 
+  const waUrl = n => { let d = String(n).replace(/\D/g, ''); if (d.length === 10 && d[0] === '0') d = '33' + d.slice(1); return 'https://wa.me/' + d; };
   const viewContact = () => `<section class="wrap">
     <div class="contact">
       <div class="rv">
         <h1>Contact</h1>
-        <p class="lead">Soirées, artistes, shootings privés&nbsp;: racontez-moi votre projet et je vous réponds rapidement.</p>
+        <p class="lead">Concerts, showcases, shootings, covers&nbsp;: racontez-moi votre projet et je vous réponds rapidement.</p>
         <ul class="info">
           <li><span>E-mail</span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>
           <li><span>Instagram</span><a href="${igUrl}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a></li>
+          ${SITE.whatsapp ? `<li><span>WhatsApp</span><a href="${esc(waUrl(SITE.whatsapp))}" target="_blank" rel="noopener">${esc(SITE.whatsapp)}</a></li>` : ''}
           <li><span>Zone</span>${esc(SITE.ville)}</li>
         </ul>
       </div>
@@ -86,7 +88,7 @@
         <label>Type de demande
           <select id="f-type" name="type">
             <option>Soirée / club</option><option>Artiste / promo</option>
-            <option>Shooting privé</option><option>Événement</option><option>Autre</option>
+            <option>Shooting privé</option><option>Événement</option><option>Cover</option><option>Autre</option>
           </select>
         </label>
         <label>Date souhaitée (facultatif)<input id="f-date" name="date" type="date"></label>

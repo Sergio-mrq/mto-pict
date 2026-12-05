@@ -61,6 +61,7 @@ function clean(data) {
       email: str(site.email, 120),
       instagram: str(site.instagram, 60).replace(/^@/, ''),
       ville: str(site.ville, 80),
+      whatsapp: str(site.whatsapp, 30).replace(/[^0-9+ .()-]/g, ''),
       collabIntro: str(site.collabIntro, 300)
     },
     collabs: [],
@@ -68,6 +69,7 @@ function clean(data) {
   };
   const seen = new Set();
   for (const p of (Array.isArray(data && data.projets) ? data.projets : []).slice(0, 200)) {
+    if (!p || (!str(p.titre, 80) && !(Array.isArray(p.photos) && p.photos.length))) continue; // artiste vide abandonné
     let slug = slugify(p.slug || p.titre);
     if (['travail', 'contact', 'admin'].includes(slug)) slug += '-1';
     while (seen.has(slug)) slug += '-2';
@@ -108,10 +110,15 @@ const mediaKeys = data => {
 };
 
 async function readData(env, origin) {
+  const seed = await (await env.ASSETS.fetch(new Request(origin + '/data/projets.json'))).json();
   const obj = env.BUCKET && await env.BUCKET.get(DATA_KEY);
-  if (obj) return await obj.json();
-  const seed = await env.ASSETS.fetch(new Request(origin + '/data/projets.json'));
-  return await seed.json();
+  if (!obj) return seed;
+  const data = await obj.json();
+  // Les nouveaux champs ajoutés au site (ex. WhatsApp) sont repris du contenu de départ
+  data.site = data.site || {};
+  for (const [k, v] of Object.entries(seed.site || {})) if (!(k in data.site)) data.site[k] = v;
+  if (!Array.isArray(data.collabs)) data.collabs = seed.collabs || [];
+  return data;
 }
 
 /* ---------- Routes ---------- */
