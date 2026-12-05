@@ -31,6 +31,15 @@ Coche **Brouillon** : l'artiste n'apparaît pas sur le site tant que la case est
 Dans la liste, les flèches **↑ ↓** changent l'ordre de la page d'accueil.
 Les nouveaux artistes se mettent en premier.
 
+## Page Collab (tes collaborateurs)
+Onglet **Collab** :
+1. **+ Nouveau collaborateur** → choisis sa photo.
+2. Remplis son **nom**, son **rôle** (DJ, vidéaste, styliste…) et son **Instagram** (sans @).
+3. Touche la photo pour garder son visage au centre.
+4. Les flèches **↑ ↓** changent l'ordre ; **Supprimer** le retire de la page.
+Le lien « Collab » apparaît dans le menu du site dès qu'il y a au moins un collaborateur avec une photo.
+Tu peux aussi modifier le petit texte d'introduction en haut de l'onglet.
+
 ## Infos contact
 Onglet **Infos contact** : e-mail, Instagram, ville affichés sur le site.
 

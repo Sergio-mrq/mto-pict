@@ -108,6 +108,15 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
 .pc .tools button:disabled{opacity:.3}
 
 /* statut d'enregistrement */
+.co{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--panel);border:1px solid var(--line);padding:12px}
+.co .ph{position:relative;align-self:start;cursor:crosshair;background:#111;min-height:120px}
+.co .ph img{display:block;width:100%;height:auto}
+.co .ph .dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.6);pointer-events:none}
+.co .ph .empty-ph{display:grid;place-items:center;height:180px;color:var(--mute);font-size:13px;text-align:center;padding:10px}
+.co .fields{display:grid;gap:10px}
+.co .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.co .acts{display:flex;gap:6px;flex-wrap:wrap}
+.co .acts .btn{min-height:44px;padding:0 14px;font-size:14px}
 .status{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0b0b0b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .status .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .status p{margin:0;flex:1;font-size:14px;color:var(--mute)}
@@ -125,6 +134,9 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
   .row .acts{grid-column:1/-1;justify-content:flex-end}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .framing{grid-template-columns:minmax(0,1fr)}
+  .co{grid-template-columns:minmax(0,1fr)}
+  .co .ph{max-width:220px}
+  .co .row2{grid-template-columns:minmax(0,1fr)}
   .pc .tools button{font-size:12px}
 }
 </style>
@@ -160,6 +172,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
 
 <div class="toast" id="toast" hidden></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="fileCollab" accept="image/*" hidden>
 
 <script>
 (() => {
@@ -206,7 +219,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
   const start = async () => {
     const r = await fetch('/api/projets', {cache: 'no-store', credentials: 'same-origin'});
     DATA = await r.json();
-    DATA.projets = DATA.projets || []; DATA.site = DATA.site || {};
+    DATA.projets = DATA.projets || []; DATA.collabs = DATA.collabs || []; DATA.site = DATA.site || {};
     $('#vLogin').hidden = true; $('#vApp').hidden = false; render();
   };
   $('#fLogin').addEventListener('submit', async e => {
@@ -224,9 +237,10 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     main.innerHTML = `
       <div class="tabs" role="tablist">
         <button role="tab" aria-selected="${view.tab === 'projets'}" data-tab="projets">Artistes</button>
+        <button role="tab" aria-selected="${view.tab === 'collab'}" data-tab="collab">Collab</button>
         <button role="tab" aria-selected="${view.tab === 'infos'}" data-tab="infos">Infos contact</button>
       </div>
-      ${view.tab === 'projets' ? listHtml() : infosHtml()}`;
+      ${view.tab === 'projets' ? listHtml() : view.tab === 'collab' ? collabHtml() : infosHtml()}`;
   };
 
   const listHtml = () => `
@@ -245,6 +259,37 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
         </div>`).join('') : '<div class="empty">Aucun artiste pour l’instant.</div>'}
     </div>
     <p class="hint" style="margin-top:14px">L’ordre ici est l’ordre de la page d’accueil. Les changements sont enregistrés automatiquement.</p>`;
+
+  const collabHtml = () => {
+    DATA.collabs = DATA.collabs || [];
+    const n = DATA.collabs.length;
+    return `
+    <label class="f" style="margin-bottom:16px">Texte d’introduction de la page Collab
+      <textarea data-site="collabIntro" placeholder="Les artistes, créatifs et équipes avec qui MTO PICT travaille.">${esc(DATA.site.collabIntro)}</textarea></label>
+    <button class="btn wide" data-act="cnew">+ Nouveau collaborateur</button>
+    <div class="list">
+      ${n ? DATA.collabs.map((c, i) => `
+        <div class="co">
+          <div class="ph" data-cph="${i}">${c.photo ? `<img src="${esc(c.photo)}" alt=""><span class="dot" style="left:${esc((c.cadrage || '50% 50%').split(' ')[0])};top:${esc((c.cadrage || '50% 50%').split(' ')[1])}"></span>` : `<span class="empty-ph">Pas encore de photo</span>`}</div>
+          <div class="fields">
+            <label class="f">Nom<input type="text" data-c="nom" data-i="${i}" value="${esc(c.nom)}" placeholder="Ex. DJ Wooz"></label>
+            <div class="row2">
+              <label class="f">Rôle<input type="text" data-c="role" data-i="${i}" value="${esc(c.role)}" placeholder="DJ, vidéaste, styliste…"></label>
+              <label class="f">Instagram (sans @)<input type="text" data-c="instagram" data-i="${i}" value="${esc(c.instagram)}" autocapitalize="off" autocomplete="off"></label>
+            </div>
+            <label class="f">Autre lien (facultatif)<input type="text" data-c="lien" data-i="${i}" value="${esc(c.lien)}" placeholder="https://…" autocapitalize="off" inputmode="url"></label>
+            <p class="hint">${c.photo ? 'Touchez la photo pour choisir la partie à garder au centre.' : ''}</p>
+            <div class="acts">
+              <button class="btn ghost" data-act="cphoto" data-i="${i}">${c.photo ? 'Changer la photo' : '+ Ajouter une photo'}</button>
+              <button class="ic" data-act="cup" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Monter">↑</button>
+              <button class="ic" data-act="cdown" data-i="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="Descendre">↓</button>
+              <button class="btn danger" data-act="cdel" data-i="${i}">Supprimer</button>
+            </div>
+          </div>
+        </div>`).join('') : '<div class="empty">Aucun collaborateur pour l’instant. La page Collab apparaîtra sur le site dès le premier ajouté (avec une photo).</div>'}
+    </div>
+    <p class="hint" style="margin-top:14px">Un collaborateur sans photo n’est pas affiché sur le site. L’ordre ici est l’ordre de la page.</p>`;
+  };
 
   const infosHtml = () => `
     <div class="ed">
@@ -319,6 +364,16 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
         view = {...view, name: 'edit', idx: 0}; render(); changed();
         setTimeout(() => main.querySelector('[data-p=titre]').focus(), 50); break;
       }
+      case 'cnew':
+        DATA.collabs = DATA.collabs || [];
+        DATA.collabs.unshift({nom: '', role: '', instagram: '', lien: '', photo: '', cadrage: '50% 50%'});
+        render(); changed(); collabTarget = 0; $('#fileCollab').click(); break;
+      case 'cphoto': collabTarget = i; $('#fileCollab').click(); break;
+      case 'cup': move(DATA.collabs, i, i - 1); render(); changed(); break;
+      case 'cdown': move(DATA.collabs, i, i + 1); render(); changed(); break;
+      case 'cdel':
+        if (!confirm(`Retirer « ${DATA.collabs[i].nom || 'ce collaborateur'} » de la page Collab ?`)) return;
+        DATA.collabs.splice(i, 1); render(); changed(); toast('Collaborateur retiré.'); break;
       case 'up': move(DATA.projets, i, i - 1); render(); changed(); break;
       case 'down': move(DATA.projets, i, i + 1); render(); changed(); break;
       case 'edit': view = {...view, name: 'edit', idx: i}; render(); window.scrollTo(0, 0); break;
@@ -339,6 +394,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
   main.addEventListener('input', e => {
     const t = e.target;
     if (t.dataset.site) { DATA.site[t.dataset.site] = t.value; return changed(); }
+    if (t.dataset.c) { DATA.collabs[+t.dataset.i][t.dataset.c] = t.value; return changed(); }
     const p = DATA.projets[view.idx]; if (!p) return;
     if (t.dataset.p) {
       p[t.dataset.p] = t.type === 'checkbox' ? t.checked : t.value;
@@ -346,6 +402,17 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
       return changed();
     }
     if (t.dataset.leg !== undefined) { p.photos[+t.dataset.leg].legende = t.value; changed(); }
+  });
+
+  // Cadrage d'une photo de collaborateur
+  main.addEventListener('pointerdown', e => {
+    const ph = e.target.closest('[data-cph]'); if (!ph || !ph.querySelector('img')) return;
+    const r = ph.getBoundingClientRect(), c = DATA.collabs[+ph.dataset.cph];
+    const x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)));
+    const y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)));
+    c.cadrage = `${x}% ${y}%`;
+    const d = ph.querySelector('.dot'); d.style.left = x + '%'; d.style.top = y + '%';
+    changed();
   });
 
   // Cadrage : toucher le sujet sur la photo entière
@@ -425,6 +492,20 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     if (view.name === 'edit' && DATA.projets[view.idx] === proj) { render(); if (ko) items.filter(i => i.classList.contains('ko')).forEach(i => $('#queue').appendChild(i)); }
     toast(ko ? `${files.length - ko} photo(s) ajoutée(s), ${ko} en échec.` : `${files.length} photo${files.length > 1 ? 's' : ''} ajoutée${files.length > 1 ? 's' : ''}.`);
   };
+
+  /* ---------- Photo d'un collaborateur ---------- */
+  let collabTarget = -1;
+  $('#fileCollab').addEventListener('change', async () => {
+    const f = $('#fileCollab').files[0]; $('#fileCollab').value = '';
+    const c = DATA.collabs && DATA.collabs[collabTarget]; if (!f || !c) return;
+    uploading++; setStatus('Envoi de la photo…', 'busy');
+    try {
+      const j = await send(await prepare(f), () => {});
+      c.photo = j.src; c.cadrage = '50% 50%';
+      toast('Photo ajoutée.');
+    } catch (e) { toast('Échec de l’envoi : ' + e.message, 4000); }
+    finally { uploading--; if (view.tab === 'collab' && view.name === 'list') render(); changed(); }
+  });
 
   /* ---------- Démarrage ---------- */
   fetch('/api/me', {cache: 'no-store'}).then(r => r.json()).then(j => j.admin ? start() : showLogin()).catch(() => showLogin('Impossible de joindre le serveur.'));

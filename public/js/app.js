@@ -8,6 +8,8 @@
   }
   if (!DATA) { app.innerHTML = '<p style="padding:60px 20px;text-align:center;color:#8a8a8a">Impossible de charger les projets. Rechargez la page.</p>'; return; }
   const SITE = DATA.site, PROJETS = (DATA.projets || []).filter(p => p.cover && p.photos && p.photos.length);
+  const COLLABS = (DATA.collabs || []).filter(c => c.nom && c.photo);
+  document.querySelectorAll('[data-link="collab"]').forEach(l => { l.hidden = !COLLABS.length; });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const igUrl = 'https://instagram.com/' + encodeURIComponent(SITE.instagram);
 
@@ -48,6 +50,22 @@
       ${others.length ? `<div class="next"><h2>Autres artistes</h2><div class="grid">${others.map(card).join('')}</div></div>` : ''}
     </section>`;
   };
+
+  const igOf = h => 'https://instagram.com/' + encodeURIComponent(String(h || '').replace(/^@/, ''));
+  const collabCard = c => {
+    const href = c.instagram ? igOf(c.instagram) : (c.lien || '');
+    const inner = `
+      <span class="cb-im"><img src="${esc(c.photo)}" alt="${esc(c.nom)}" loading="lazy" style="object-position:${esc(c.cadrage || '50% 50%')}"></span>
+      <span class="cb-tx"><b>${esc(c.nom)}</b>${c.role ? `<i>${esc(c.role)}</i>` : ''}${c.instagram ? `<u>@${esc(String(c.instagram).replace(/^@/, ''))}</u>` : ''}</span>`;
+    return /^https?:\/\//.test(href)
+      ? `<a class="cb rv" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="cb rv">${inner}</div>`;
+  };
+  const viewCollab = () => `<section class="wrap">
+    <header class="p-head rv"><h1>Collab</h1>
+      <p>${esc(SITE.collabIntro || 'Les artistes, créatifs et équipes avec qui MTO PICT travaille.')}</p></header>
+    <div class="collabs">${COLLABS.map(collabCard).join('')}</div>
+  </section>`;
 
   const viewContact = () => `<section class="wrap">
     <div class="contact">
@@ -103,6 +121,7 @@
     const proj = PROJETS.find(p => p.slug === h);
     let page = 'travail';
     if (proj) { app.innerHTML = viewProject(proj); page = proj.slug; layoutGallery(); bindGallery(proj); document.title = proj.titre + ' — ' + SITE.nom; }
+    else if (h === 'collab' && COLLABS.length) { app.innerHTML = viewCollab(); page = 'collab'; document.title = 'Collab — ' + SITE.nom; }
     else if (h === 'contact') { app.innerHTML = viewContact(); page = 'contact'; bindForm(); document.title = 'Contact — ' + SITE.nom; }
     else { app.innerHTML = viewWork(); document.title = SITE.nom + ' — Photographe'; }
     document.querySelectorAll('[data-link]').forEach(a => a.classList.toggle('on', a.dataset.link === page));

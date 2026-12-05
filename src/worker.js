@@ -60,8 +60,10 @@ function clean(data) {
       nom: str(site.nom, 60) || 'MTO PICT',
       email: str(site.email, 120),
       instagram: str(site.instagram, 60).replace(/^@/, ''),
-      ville: str(site.ville, 80)
+      ville: str(site.ville, 80),
+      collabIntro: str(site.collabIntro, 300)
     },
+    collabs: [],
     projets: []
   };
   const seen = new Set();
@@ -81,6 +83,17 @@ function clean(data) {
       cover, cadrage, masque: !!p.masque, photos
     });
   }
+  for (const c of (Array.isArray(data && data.collabs) ? data.collabs : []).slice(0, 200)) {
+    if (!c || !okSrc(c.photo)) continue;
+    const lien = str(c.lien, 300);
+    out.collabs.push({
+      nom: str(c.nom, 80) || 'Sans nom', role: str(c.role, 80),
+      instagram: str(c.instagram, 60).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''),
+      lien: /^https?:\/\//.test(lien) ? lien : '',
+      photo: c.photo,
+      cadrage: /^\d{1,3}% \d{1,3}%$/.test(c.cadrage || '') ? c.cadrage : '50% 50%'
+    });
+  }
   return out;
 }
 
@@ -90,6 +103,7 @@ const mediaKeys = data => {
     if (p.cover && p.cover.startsWith('media/')) s.add(p.cover.slice(6));
     for (const f of p.photos || []) if (f.src.startsWith('media/')) s.add(f.src.slice(6));
   }
+  for (const c of data.collabs || []) if (c.photo && c.photo.startsWith('media/')) s.add(c.photo.slice(6));
   return s;
 };
 

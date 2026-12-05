@@ -74,6 +74,20 @@ main{outline:none;min-height:60vh}
 .back{display:block;width:max-content;margin:44px auto 0;font:500 18px/1 var(--cond);text-transform:uppercase;padding:12px 4px;opacity:.8}
 .back:hover{opacity:1}
 
+/* ---------- Collab ---------- */
+.collabs{--g:clamp(14px,2vw,28px);display:flex;flex-wrap:wrap;justify-content:center;gap:40px var(--g);max-width:1400px;margin:0 auto}
+.cb{display:block;color:inherit;flex:0 1 calc((100% - 2 * var(--g)) / 3)}
+.cb-im{display:block;aspect-ratio:4/5;overflow:hidden;background:#0d0d0d}
+.cb-im img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+a.cb:hover .cb-im img{transform:scale(1.03);filter:none}
+.cb-tx{display:grid;gap:2px;padding:14px 2px 0}
+.cb-tx b{font:500 22px/1.1 var(--cond);text-transform:uppercase}
+.cb-tx i{font-style:normal;color:#cfcfcf;font-size:15px}
+.cb-tx u{text-decoration:none;color:var(--mute);font-size:14px}
+a.cb:hover .cb-tx u{color:#fff}
+@media (max-width:1024px){.cb{flex-basis:calc((100% - var(--g)) / 2)}}
+@media (max-width:520px){.cb{flex-basis:100%}}
+
 /* ---------- Contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px);max-width:1200px;margin:0 auto;padding-top:10px}
 .contact h1{font:500 clamp(40px,5.4vw,72px)/1 var(--cond);text-transform:uppercase;margin:0 0 24px}
