@@ -38,14 +38,14 @@
     const others = [PROJETS[(i + 1) % PROJETS.length], PROJETS[(i + 2) % PROJETS.length]].filter(o => o !== p);
     return `<section class="wrap">
       <header class="p-head rv">
-        <h1>${esc(p.titre)}</h1>${p.annee ? `<span class="yr">${esc(p.annee)}</span>` : ''}
+        <h1>${esc(p.titre)}</h1><span class="yr">${[p.annee, p.photos.length + ' photo' + (p.photos.length > 1 ? 's' : '')].filter(Boolean).map(esc).join(' · ')}</span>
         ${p.texte ? `<p>${esc(p.texte)}</p>` : ''}
       </header>
       <div class="gal" id="gal">${p.photos.map(ph).map((f, k) =>
         `<figure data-k="${k}"><img src="${esc(f.src)}" alt="${esc(f.legende || p.titre + ' — photo ' + (k + 1))}" ${k > 1 ? 'loading="lazy"' : ''}>${f.legende ? `<figcaption>${esc(f.legende)}</figcaption>` : ''}</figure>`).join('')}
       </div>
-      <a class="back" href="#travail">← Tous les projets</a>
-      ${others.length ? `<div class="next"><h2>Autres projets</h2><div class="grid">${others.map(card).join('')}</div></div>` : ''}
+      <a class="back" href="#travail">← Tous les artistes</a>
+      ${others.length ? `<div class="next"><h2>Autres artistes</h2><div class="grid">${others.map(card).join('')}</div></div>` : ''}
     </section>`;
   };
 

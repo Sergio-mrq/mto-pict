@@ -223,14 +223,14 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     view.name = 'list';
     main.innerHTML = `
       <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="${view.tab === 'projets'}" data-tab="projets">Projets</button>
+        <button role="tab" aria-selected="${view.tab === 'projets'}" data-tab="projets">Artistes</button>
         <button role="tab" aria-selected="${view.tab === 'infos'}" data-tab="infos">Infos contact</button>
       </div>
       ${view.tab === 'projets' ? listHtml() : infosHtml()}`;
   };
 
   const listHtml = () => `
-    <button class="btn wide" data-act="new">+ Nouveau projet</button>
+    <button class="btn wide" data-act="new">+ Nouvel artiste</button>
     <div class="list">
       ${DATA.projets.length ? DATA.projets.map((p, i) => `
         <div class="row">
@@ -242,7 +242,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
             <button class="ic" data-act="down" data-i="${i}" ${i === DATA.projets.length - 1 ? 'disabled' : ''} aria-label="Descendre">↓</button>
             <button class="btn ghost" data-act="edit" data-i="${i}" style="min-height:44px;padding:0 14px">Modifier</button>
           </div>
-        </div>`).join('') : '<div class="empty">Aucun projet pour l’instant.</div>'}
+        </div>`).join('') : '<div class="empty">Aucun artiste pour l’instant.</div>'}
     </div>
     <p class="hint" style="margin-top:14px">L’ordre ici est l’ordre de la page d’accueil. Les changements sont enregistrés automatiquement.</p>`;
 
@@ -259,16 +259,16 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     const [cx, cy] = (p.cadrage || '50% 50%').split(' ');
     main.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;margin:14px 0 10px">
-        <button class="link" data-act="back">← Tous les projets</button>
+        <button class="link" data-act="back">← Tous les artistes</button>
       </div>
       <div class="ed">
-        <h1>${esc(p.titre || 'Nouveau projet')}</h1>
+        <h1>${esc(p.titre || 'Nouvel artiste')}</h1>
         <div class="two">
-          <label class="f">Titre<input type="text" data-p="titre" value="${esc(p.titre)}" placeholder="Ex. Showcase Gradur"></label>
+          <label class="f">Nom de l’artiste<input type="text" data-p="titre" value="${esc(p.titre)}" placeholder="Ex. Lebeey"></label>
           <label class="f">Année<input type="text" data-p="annee" value="${esc(p.annee)}" inputmode="numeric" placeholder="2026"></label>
         </div>
-        <label class="f">Texte (facultatif)<textarea data-p="texte" placeholder="Une phrase sur le projet">${esc(p.texte)}</textarea></label>
-        <label class="check"><input type="checkbox" data-p="masque" ${p.masque ? 'checked' : ''}> Brouillon : ne pas afficher sur le site</label>
+        <label class="f">Texte (facultatif)<textarea data-p="texte" placeholder="Une phrase sur l’artiste ou la soirée">${esc(p.texte)}</textarea></label>
+        <label class="check"><input type="checkbox" data-p="masque" ${p.masque ? 'checked' : ''}> Brouillon : ne pas afficher cet artiste sur le site</label>
 
         <div>
           <h2 style="margin-bottom:8px">Photos</h2>
@@ -289,7 +289,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
               <button data-act="pcover" data-k="${k}" ${f.src === p.cover ? 'disabled' : ''}>Couv.</button>
               <button data-act="pdel" data-k="${k}" style="color:var(--bad)">Suppr.</button>
             </div>
-          </div>`).join('')}</div>` : '<p class="hint">Aucune photo dans ce projet pour l’instant.</p>'}
+          </div>`).join('')}</div>` : '<p class="hint">Aucune photo pour cet artiste pour l’instant.</p>'}
 
         ${p.cover ? `
         <div>
@@ -302,7 +302,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
           </div>
         </div>` : ''}
 
-        <button class="btn danger" data-act="delproj" style="margin-top:20px">Supprimer ce projet</button>
+        <button class="btn danger" data-act="delproj" style="margin-top:20px">Supprimer cet artiste</button>
       </div>`;
   };
 
@@ -331,8 +331,8 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
         { const [f] = p.photos.splice(k, 1); if (p.cover === f.src) { p.cover = p.photos[0] ? p.photos[0].src : ''; p.cadrage = '50% 50%'; } }
         render(); changed(); break;
       case 'delproj':
-        if (!confirm(`Supprimer le projet « ${p.titre || 'sans titre'} » et toutes ses photos ? Cette action est définitive.`)) return;
-        DATA.projets.splice(view.idx, 1); view.name = 'list'; render(); changed(); toast('Projet supprimé.'); break;
+        if (!confirm(`Supprimer l’artiste « ${p.titre || 'sans nom'} » et toutes ses photos ? Cette action est définitive.`)) return;
+        DATA.projets.splice(view.idx, 1); view.name = 'list'; render(); changed(); toast('Artiste supprimé.'); break;
     }
   });
 
@@ -342,7 +342,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     const p = DATA.projets[view.idx]; if (!p) return;
     if (t.dataset.p) {
       p[t.dataset.p] = t.type === 'checkbox' ? t.checked : t.value;
-      if (t.dataset.p === 'titre') { p.slug = slugify(t.value); main.querySelector('h1').textContent = t.value || 'Nouveau projet'; }
+      if (t.dataset.p === 'titre') { p.slug = slugify(t.value); main.querySelector('h1').textContent = t.value || 'Nouvel artiste'; }
       return changed();
     }
     if (t.dataset.leg !== undefined) { p.photos[+t.dataset.leg].legende = t.value; changed(); }

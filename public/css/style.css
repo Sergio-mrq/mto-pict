@@ -149,6 +149,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff}
   .lb-fig{padding:56px 0}
   .lb-nav{display:none}
   .next .grid{gap:24px}
+  .gal figure.tall,.gal figure.solo{grid-column:1/-1;width:100%}
+  .gal figure.tall img{aspect-ratio:auto}
 }
 /* Écrans tactiles : le titre ne peut pas apparaître au survol */
 @media (hover:none) and (min-width:761px){

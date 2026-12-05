@@ -7,74 +7,472 @@
   },
   "projets": [
     {
-      "slug": "showcases",
-      "titre": "Showcases & clubs",
+      "slug": "lebeey",
+      "titre": "Lebeey",
       "annee": "",
-      "texte": "Au plus près de la scène, dans la chaleur des soirées.",
-      "cover": "images/showcases/gradur-showcase.jpg",
-      "cadrage": "50% 42%",
+      "texte": "",
+      "cover": "images/lebeey/lebeey-01.jpg",
+      "cadrage": "50% 50%",
+      "masque": false,
       "photos": [
         {
-          "src": "images/showcases/gradur-showcase.jpg",
-          "legende": "Gradur — showcase"
+          "src": "images/lebeey/lebeey-01.jpg",
+          "legende": ""
         },
         {
-          "src": "images/showcases/werenoi.jpg",
-          "legende": "Werenoi"
-        }
-      ]
-    },
-    {
-      "slug": "festivals",
-      "titre": "Festivals",
-      "annee": "",
-      "texte": "Grandes scènes, plein air et lumière du soir.",
-      "cover": "images/festivals/la-feve-solidays.jpg",
-      "cadrage": "50% 58%",
-      "photos": [
-        {
-          "src": "images/festivals/la-feve-solidays.jpg",
-          "legende": "La Fève — Solidays"
+          "src": "images/lebeey/lebeey-02.jpg",
+          "legende": ""
         },
         {
-          "src": "images/festivals/sdm.jpg",
-          "legende": "SDM"
-        }
-      ]
-    },
-    {
-      "slug": "concerts",
-      "titre": "Concerts",
-      "annee": "",
-      "texte": "L'énergie du live, de la fosse jusqu'à la scène.",
-      "cover": "images/concerts/tiakola.jpg",
-      "cadrage": "50% 40%",
-      "photos": [
-        {
-          "src": "images/concerts/tiakola.jpg",
-          "legende": "Tiakola"
+          "src": "images/lebeey/lebeey-03.jpg",
+          "legende": ""
         },
         {
-          "src": "images/concerts/live-noir-et-blanc.jpg",
+          "src": "images/lebeey/lebeey-04.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-05.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-06.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-07.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-08.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-09.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-10.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-11.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-12.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-13.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-14.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-15.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-16.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-17.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-18.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-19.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-20.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-21.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-22.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-23.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-24.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-25.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-26.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-27.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-28.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-29.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-30.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-31.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lebeey/lebeey-32.jpg",
           "legende": ""
         }
       ]
     },
     {
-      "slug": "backstage",
-      "titre": "Backstage & portraits",
+      "slug": "alonzo",
+      "titre": "Alonzo",
       "annee": "",
-      "texte": "Les coulisses et les moments entre deux scènes.",
-      "cover": "images/backstage/sch.jpg",
-      "cadrage": "50% 52%",
+      "texte": "",
+      "cover": "images/alonzo/alonzo-12.jpg",
+      "cadrage": "50% 40%",
+      "masque": false,
       "photos": [
         {
-          "src": "images/backstage/sch.jpg",
-          "legende": "SCH"
+          "src": "images/alonzo/alonzo-01.jpg",
+          "legende": ""
         },
         {
-          "src": "images/backstage/hamza.jpg",
-          "legende": "Hamza"
+          "src": "images/alonzo/alonzo-02.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-03.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-04.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-05.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-06.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-07.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-08.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-09.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-10.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-11.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-12.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-13.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-14.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-15.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-16.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-17.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-18.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-19.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-20.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-21.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-22.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-23.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/alonzo/alonzo-24.jpg",
+          "legende": ""
+        }
+      ]
+    },
+    {
+      "slug": "tk",
+      "titre": "TK",
+      "annee": "",
+      "texte": "",
+      "cover": "images/tk/tk-02.jpg",
+      "cadrage": "50% 40%",
+      "masque": false,
+      "photos": [
+        {
+          "src": "images/tk/tk-01.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-02.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-03.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-04.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-05.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-06.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-07.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-08.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-09.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-10.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-11.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-12.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-13.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-14.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-15.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-16.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/tk/tk-17.jpg",
+          "legende": ""
+        }
+      ]
+    },
+    {
+      "slug": "mousk",
+      "titre": "Mous-K",
+      "annee": "",
+      "texte": "",
+      "cover": "images/mousk/mousk-09.jpg",
+      "cadrage": "50% 45%",
+      "masque": false,
+      "photos": [
+        {
+          "src": "images/mousk/mousk-01.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-02.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-03.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-04.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-05.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-06.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-07.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-08.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-09.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-10.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/mousk/mousk-11.jpg",
+          "legende": ""
+        }
+      ]
+    },
+    {
+      "slug": "lagui",
+      "titre": "Lagui",
+      "annee": "",
+      "texte": "",
+      "cover": "images/lagui/lagui-08.jpg",
+      "cadrage": "50% 35%",
+      "masque": false,
+      "photos": [
+        {
+          "src": "images/lagui/lagui-02.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-03.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-04.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-05.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-06.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-07.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-08.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-09.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-10.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-11.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-12.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/lagui-13.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/lagui/dj-wooz.jpg",
+          "legende": "DJ Wooz"
+        }
+      ]
+    },
+    {
+      "slug": "vacra",
+      "titre": "Vacra",
+      "annee": "",
+      "texte": "",
+      "cover": "images/vacra/vacra-04.jpg",
+      "cadrage": "50% 28%",
+      "masque": false,
+      "photos": [
+        {
+          "src": "images/vacra/vacra-01.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/vacra/vacra-02.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/vacra/vacra-03.jpg",
+          "legende": ""
+        },
+        {
+          "src": "images/vacra/vacra-04.jpg",
+          "legende": ""
         }
       ]
     }
