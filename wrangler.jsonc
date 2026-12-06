@@ -10,5 +10,16 @@
   },
   "r2_buckets": [
     { "binding": "BUCKET", "bucket_name": "mto-pict-photos" }
-  ]
+  ],
+  // Base de données intégrée (demandes de contact + statistiques), créée automatiquement
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "MtoStore" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["MtoStore"] }
+  ],
+  // Archivage automatique des demandes, tous les jours à 3 h UTC
+  "triggers": { "crons": ["0 3 * * *"] },
+  // Garde les variables ajoutées dans le tableau de bord (ex. MAIL_FROM) à chaque déploiement
+  "keep_vars": true
 }

@@ -62,9 +62,80 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
 .err{color:var(--bad);font-size:14px;min-height:1.4em;margin:0}
 
 /* onglets */
-.tabs{display:flex;gap:4px;margin:22px 0 18px;border-bottom:1px solid var(--line)}
-.tabs button{padding:12px 14px;min-height:48px;font:500 17px/1 var(--cond);text-transform:uppercase;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs{display:flex;gap:4px;margin:22px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;padding:12px 14px;min-height:48px;font:500 17px/1 var(--cond);text-transform:uppercase;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:#fff;border-color:#fff}
+
+.bdg{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:#fff;color:#000;font:600 12px/1 var(--sans);vertical-align:2px}
+
+/* boîte de réception */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);font-size:14px;color:#cfcfcf;background:var(--panel)}
+.chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chip i{font-style:normal;opacity:.6;margin-left:4px}
+.filters .grow{flex:1}
+select.sel{min-height:40px;padding:0 34px 0 12px;background:var(--panel);border:1px solid var(--line);color:#fff;font-size:14px;appearance:none;border-radius:0;
+  background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear-gradient(135deg,#bbb 50%,transparent 50%);background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+input.search{min-height:40px;padding:8px 12px;font-size:16px;width:220px;max-width:100%}
+.msgs{display:grid;gap:8px}
+.msg{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);padding:14px}
+.msg:hover{border-color:#555}
+.msg .dot{width:9px;height:9px;border-radius:50%;background:transparent;align-self:center}
+.msg.nouveau .dot{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.msg b{font:500 18px/1.2 var(--cond);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg.nouveau b{color:#fff}.msg:not(.nouveau) b{color:#d6d6d6}
+.msg time{font-size:13px;color:var(--mute);white-space:nowrap}
+.msg p{grid-column:2/-1;margin:0;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg .meta{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;line-height:1;border:1px solid #444;padding:4px 7px;color:#cfcfcf}
+.pill.st-nouveau{background:#fff;color:#000;border-color:#fff}
+.pill.st-repondu{border-color:var(--ok);color:var(--ok)}
+.pill.st-termine{border-color:#777;color:#9a9a9a}
+.pill.st-archive{border-style:dashed;color:#888}
+.md{display:grid;gap:18px}
+.md-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
+.md-head h1{flex:1 1 100%}
+.md-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.md-info div{background:var(--panel);padding:12px 14px;display:grid;gap:4px}
+.md-info span{font-size:12px;color:var(--mute)}
+.md-info a{word-break:break-all}
+.bubble{background:var(--panel);border:1px solid var(--line);border-left:3px solid #fff;padding:16px;white-space:pre-wrap;font-size:16px;line-height:1.6}
+.bubble.me{border-left-color:var(--ok);margin-left:clamp(0px,6vw,60px)}
+.bubble small{display:block;color:var(--mute);font-size:12px;margin-bottom:8px;white-space:normal}
+.compose{display:grid;gap:12px;background:#080808;border:1px solid var(--line);padding:16px}
+.tpls{display:flex;gap:8px;flex-wrap:wrap}
+.compose textarea{min-height:220px}
+.compose .acts{display:flex;gap:10px;flex-wrap:wrap}
+.two-sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two-sel select.sel{width:100%;min-height:48px;font-size:16px}
+
+/* statistiques */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);padding:14px}
+.kpi span{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.kpi b{display:block;font:500 34px/1 var(--cond)}
+.kpi small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px;margin-top:12px}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card-h h2{flex:1}
+.bars{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:22px;position:relative}
+.bars .b{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.bars .b i{display:block;background:#fff;min-height:2px;border-radius:1px 1px 0 0}
+.bars .b.zero i{background:#2a2a2a}
+.bars .b em{position:absolute;bottom:calc(var(--h) + 4px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:#cfcfcf;white-space:nowrap}
+.axis{display:flex;gap:3px;margin-top:6px}
+.axis span{flex:1;min-width:0;font-size:10.5px;color:var(--mute);text-align:center;white-space:nowrap;overflow:visible}
+.tops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.top{display:grid;gap:8px}
+.top div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.top div i{grid-column:1/-1;height:4px;background:#222}
+.top div i::after{content:"";display:block;height:100%;width:var(--w);background:#fff}
+.top div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top div b{font-weight:500;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{min-height:36px;padding:0 12px;font-size:13px;color:#cfcfcf}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
 
 /* liste projets */
 .list{display:grid;gap:10px;margin-top:14px}
@@ -127,6 +198,12 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
 [hidden]{display:none!important}
 
 @media (max-width:600px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tops,.two-sel{grid-template-columns:minmax(0,1fr)}
+  input.search{width:100%}
+  .filters .grow{display:none}
+  .bars{height:150px}
+  .bars .b em{display:none}
   h1{font-size:24px}
   .two{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:72px minmax(0,1fr);}
@@ -221,6 +298,9 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     DATA = await r.json();
     DATA.projets = DATA.projets || []; DATA.collabs = DATA.collabs || []; DATA.site = DATA.site || {};
     $('#vLogin').hidden = true; $('#vApp').hidden = false; render();
+    api('/api/admin/config').then(j => { CONFIG = j; }).catch(() => {});
+    loadMsgs(true);
+    clearInterval(start._poll); start._poll = setInterval(() => { if (!document.hidden) loadMsgs(true); }, 45e3);
   };
   $('#fLogin').addEventListener('submit', async e => {
     e.preventDefault(); const b = e.submitter || e.target.querySelector('button'); b.disabled = true; $('#lErr').textContent = '';
@@ -233,14 +313,19 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
   /* ---------- Vues ---------- */
   const render = () => {
     if (view.name === 'edit' && DATA.projets[view.idx]) return renderEdit();
+    if (view.name === 'msg') return renderMsg();
     view.name = 'list';
     main.innerHTML = `
       <div class="tabs" role="tablist">
         <button role="tab" aria-selected="${view.tab === 'projets'}" data-tab="projets">Artistes</button>
         <button role="tab" aria-selected="${view.tab === 'collab'}" data-tab="collab">Collab</button>
-        <button role="tab" aria-selected="${view.tab === 'infos'}" data-tab="infos">Infos contact</button>
+        <button role="tab" aria-selected="${view.tab === 'contact'}" data-tab="contact">Contact<span class="bdg" ${nbNew() ? '' : 'hidden'}>${nbNew()}</span></button>
+        <button role="tab" aria-selected="${view.tab === 'stats'}" data-tab="stats">Stats</button>
+        <button role="tab" aria-selected="${view.tab === 'infos'}" data-tab="infos">Infos</button>
       </div>
-      ${view.tab === 'projets' ? listHtml() : view.tab === 'collab' ? collabHtml() : infosHtml()}`;
+      ${view.tab === 'projets' ? listHtml() : view.tab === 'collab' ? collabHtml() : view.tab === 'contact' ? contactHtml()
+        : view.tab === 'stats' ? statsHtml() : infosHtml()}`;
+    if (view.tab === 'stats' && (!STATS || Date.now() - STATS._at > 60e3)) loadStats();
   };
 
   const listHtml = () => `
@@ -507,6 +592,235 @@ input:focus,textarea:focus{outline:none;border-color:#fff}
     } catch (e) { toast('Échec de l’envoi : ' + e.message, 4000); }
     finally { uploading--; if (view.tab === 'collab' && view.name === 'list') render(); changed(); }
   });
+
+  /* ---------- Boîte de réception ---------- */
+  let MSGS = null, CONFIG = {mail: null, categories: []}, STATS = null, statsMode = 'jour';
+  const filt = {statut: 'actifs', cat: '', q: ''};
+  const ST = {nouveau: 'Nouveau', lu: 'Lu', repondu: 'Répondu', termine: 'Terminé', archive: 'Archivé'};
+  const CATS = () => CONFIG.categories && CONFIG.categories.length ? CONFIG.categories : ['Soirée / club', 'Artiste / promo', 'Shooting privé', 'Événement', 'Cover', 'Autre'];
+  const FILTRES = [['actifs', 'À traiter', m => ['nouveau', 'lu', 'repondu'].includes(m.statut)], ['nouveau', 'Nouvelles', m => m.statut === 'nouveau'],
+    ['repondu', 'Répondues', m => m.statut === 'repondu'], ['termine', 'Terminées', m => m.statut === 'termine'],
+    ['archive', 'Archives', m => m.statut === 'archive'], ['tous', 'Toutes', () => true]];
+  const nbNew = () => (MSGS || []).filter(m => m.statut === 'nouveau').length;
+  const rel = ts => {
+    const d = (Date.now() - ts) / 1000;
+    if (d < 60) return 'à l’instant'; if (d < 3600) return `il y a ${Math.round(d / 60)} min`; if (d < 86400) return `il y a ${Math.round(d / 3600)} h`;
+    if (d < 172800) return 'hier';
+    return new Date(ts).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short', year: new Date(ts).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
+  };
+  const dateFr = s => s ? new Date(s + 'T12:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) : '';
+
+  const updBadge = () => {
+    const n = nbNew(), b = main.querySelector('[data-tab=contact] .bdg');
+    if (b) { b.textContent = n; b.hidden = !n; }
+    document.title = (n ? `(${n}) ` : '') + 'Admin — MTO PICT';
+  };
+  const loadMsgs = async quiet => {
+    try {
+      const before = MSGS ? new Set(MSGS.map(m => m.id)) : null;
+      const j = await api('/api/admin/messages'); MSGS = j.messages;
+      const fresh = before ? MSGS.filter(m => !before.has(m.id)).length : 0;
+      if (fresh) toast(fresh > 1 ? `${fresh} nouvelles demandes reçues` : 'Nouvelle demande reçue : ' + MSGS[0].nom);
+      updBadge();
+      if (view.tab === 'contact' && view.name === 'list') { const l = $('#msgList'); if (l) { l.innerHTML = msgListHtml(); $('#fchips').innerHTML = chipsHtml(); } else render(); }
+    } catch (e) { if (!quiet && e.message !== '401') toast(e.message, 4000); }
+  };
+
+  const chipsHtml = () => FILTRES.map(([k, l, f]) => `<button class="chip" data-mact="filt" data-k="${k}" aria-pressed="${filt.statut === k}">${l}<i>${(MSGS || []).filter(f).length}</i></button>`).join('');
+  const visibles = () => {
+    const f = FILTRES.find(x => x[0] === filt.statut)[2], q = filt.q.toLowerCase();
+    return (MSGS || []).filter(m => f(m) && (!filt.cat || m.categorie === filt.cat)
+      && (!q || [m.nom, m.email, m.message, m.categorie].join(' ').toLowerCase().includes(q)));
+  };
+  const msgListHtml = () => {
+    if (!MSGS) return '<div class="empty">Chargement des demandes…</div>';
+    const l = visibles();
+    if (!l.length) return `<div class="empty">${MSGS.length ? 'Aucune demande dans ce filtre.' : 'Aucune demande pour l’instant. Elles arriveront ici dès qu’un visiteur remplira le formulaire de contact du site.'}</div>`;
+    return l.map(m => `
+      <button class="msg ${m.statut}" data-mact="open" data-id="${esc(m.id)}">
+        <span class="dot"></span><b>${esc(m.nom)}</b><time>${rel(m.created)}</time>
+        <span class="meta"><span class="pill">${esc(m.categorie)}</span>${m.statut !== 'nouveau' ? `<span class="pill st-${m.statut}">${ST[m.statut]}</span>` : ''}${m.date_souhaitee ? `<span class="pill">pour le ${esc(new Date(m.date_souhaitee + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}))}</span>` : ''}</span>
+        <p>${esc(m.message)}</p>
+      </button>`).join('');
+  };
+  const contactHtml = () => {
+    if (!MSGS) loadMsgs();
+    return `
+    <div class="filters"><span id="fchips" style="display:contents">${chipsHtml()}</span></div>
+    <div class="filters">
+      <select class="sel" data-mact="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option>${CATS().map(c => `<option ${filt.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <span class="grow"></span>
+      <input class="search" type="search" data-mact="q" value="${esc(filt.q)}" placeholder="Rechercher un nom, un e-mail…">
+    </div>
+    <div class="msgs" id="msgList">${msgListHtml()}</div>
+    <p class="hint" style="margin-top:14px">Les demandes lues, répondues ou terminées partent aux archives après 30 jours sans activité. Les archives sont supprimées définitivement 30 jours plus tard. Les nouvelles demandes ne sont jamais archivées toutes seules.</p>`;
+  };
+
+  // Modèles de réponse
+  const TPL = {
+    dispo: (m) => `Bonne nouvelle : je suis disponible${m.date_souhaitee ? ' le ' + dateFr(m.date_souhaitee) : ''}. Pour bien préparer, pouvez-vous me préciser le lieu, les horaires et ce que vous souhaitez mettre en avant ?`,
+    devis: () => `Voici ma proposition :\n\n• Prestation : \n• Durée : \n• Nombre de photos livrées : \n• Délai de livraison : \n• Tarif : … €\n\nDites-moi si cela vous convient et je bloque la date.`,
+    infos: () => `Pour vous faire une proposition précise, pouvez-vous m’en dire un peu plus : le lieu, la date, la durée et l’usage prévu des photos ?`,
+    indispo: (m) => `Malheureusement je ne suis pas disponible${m.date_souhaitee ? ' le ' + dateFr(m.date_souhaitee) : ' à cette date'}. Si vous avez une autre date en tête, je serai ravi d’en parler.`
+  };
+  const signature = () => [DATA.site.nom || 'MTO PICT', DATA.site.instagram ? 'Instagram : @' + DATA.site.instagram : '', DATA.site.whatsapp ? 'WhatsApp : ' + DATA.site.whatsapp : ''].filter(Boolean).join('\n');
+  const bodyFor = (m, kind) => `Bonjour ${m.nom.split(/\s+/)[0]},\n\nMerci pour votre message et votre demande « ${m.categorie} ».\n\n${(TPL[kind] || TPL.dispo)(m)}\n\nÀ très vite,\n${signature()}`;
+
+  const renderMsg = () => {
+    const m = (MSGS || []).find(x => x.id === view.mid);
+    if (!m) { view.name = 'list'; return render(); }
+    main.innerHTML = `
+      <div style="margin:14px 0 6px"><button class="link" data-mact="back">← Toutes les demandes</button></div>
+      <div class="md">
+        <div class="md-head"><h1>${esc(m.nom)}</h1><span class="pill st-${m.statut}">${ST[m.statut]}</span><span class="hint">reçue ${rel(m.created)} · ${new Date(m.created).toLocaleString('fr-FR', {dateStyle: 'medium', timeStyle: 'short'})}</span></div>
+        <div class="md-info">
+          <div><span>E-mail</span><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></div>
+          <div><span>Type demandé</span>${esc(m.type)}</div>
+          <div><span>Date souhaitée</span>${m.date_souhaitee ? esc(dateFr(m.date_souhaitee)) : '—'}</div>
+        </div>
+        <div class="two-sel">
+          <label class="f">Statut<select class="sel" data-mact="statut">${Object.entries(ST).map(([k, l]) => `<option value="${k}" ${m.statut === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          <label class="f">Catégorie<select class="sel" data-mact="categorie">${CATS().map(c => `<option ${m.categorie === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+        </div>
+        <div class="bubble"><small>Message de ${esc(m.nom)}</small>${esc(m.message)}</div>
+        ${m.reponses.map(r => `<div class="bubble me"><small>Votre réponse · ${new Date(r.date).toLocaleString('fr-FR', {dateStyle: 'medium', timeStyle: 'short'})} · ${r.mode === 'envoye' ? 'envoyée depuis le site' : 'ouverte dans votre messagerie'}</small><b>${esc(r.sujet)}</b>\n\n${esc(r.texte)}</div>`).join('')}
+        <div class="compose" id="compose">
+          <h2>Répondre à ${esc(m.nom.split(/\s+/)[0])}</h2>
+          <div class="tpls"><span class="hint" style="align-self:center">Modèle :</span>
+            <button class="chip" data-mact="tpl" data-k="dispo">Disponible</button><button class="chip" data-mact="tpl" data-k="devis">Devis</button>
+            <button class="chip" data-mact="tpl" data-k="infos">Demander des infos</button><button class="chip" data-mact="tpl" data-k="indispo">Pas disponible</button></div>
+          <label class="f">À<input type="text" value="${esc(m.email)}" readonly></label>
+          <label class="f">Objet<input type="text" id="rSujet" value="${esc(`Votre demande « ${m.categorie} » — ${DATA.site.nom || 'MTO PICT'}`)}"></label>
+          <label class="f">Message<textarea id="rTexte">${esc(bodyFor(m, 'dispo'))}</textarea></label>
+          <div class="acts">
+            ${CONFIG.mail ? `<button class="btn" data-mact="send">Envoyer au client</button><button class="btn ghost" data-mact="mailto">Ouvrir dans ma messagerie</button>`
+              : `<button class="btn" data-mact="mailto">Envoyer avec ma messagerie</button>`}
+          </div>
+          ${CONFIG.mail ? '' : '<p class="hint">Le bouton ouvre votre messagerie (Gmail, Mail…) avec la réponse déjà écrite. L’envoi direct depuis le site peut être activé plus tard.</p>'}
+        </div>
+        <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap">
+          ${m.statut !== 'termine' ? '<button class="btn ghost" data-mact="done">Marquer comme terminée</button>' : ''}
+          ${m.statut !== 'archive' ? '<button class="btn ghost" data-mact="arch">Archiver</button>' : ''}
+          <button class="btn danger" data-mact="del">Supprimer</button>
+        </div>
+      </div>`;
+    if (m.statut === 'nouveau') patchMsg(m, {statut: 'lu'}, true);
+  };
+
+  const patchMsg = async (m, patch, quiet) => {
+    try {
+      const j = await api(`/api/admin/messages/${m.id}`, {method: 'PATCH', headers: {'content-type': 'application/json'}, body: JSON.stringify(patch)});
+      Object.assign(m, j.message); updBadge();
+      if (!quiet) { toast('Demande mise à jour.'); render(); }
+    } catch (e) { if (e.message !== '401') toast(e.message, 4000); }
+  };
+
+  const reply = async (m, mode) => {
+    const sujet = $('#rSujet').value.trim(), texte = $('#rTexte').value.trim();
+    if (!sujet || !texte) return toast('Écrivez l’objet et le message.');
+    if (mode === 'mailto') {
+      location.href = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(texte)}`;
+    }
+    const btns = main.querySelectorAll('#compose .btn'); btns.forEach(b => b.disabled = true);
+    try {
+      const j = await api(`/api/admin/messages/${m.id}/reply`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({sujet, texte, mode: mode === 'send' ? 'send' : 'manual'})});
+      Object.assign(m, j.message); updBadge();
+      toast(mode === 'send' ? `Réponse envoyée à ${m.email}.` : 'Réponse ouverte dans votre messagerie et notée ici.', 3500);
+      render();
+    } catch (e) { if (e.message !== '401') toast(e.message, 5000); btns.forEach(b => b.disabled = false); }
+  };
+
+  main.addEventListener('click', e => {
+    const t = e.target.closest('[data-mact]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return;
+    const a = t.dataset.mact, m = (MSGS || []).find(x => x.id === view.mid);
+    if (a === 'filt') { filt.statut = t.dataset.k; $('#fchips').innerHTML = chipsHtml(); $('#msgList').innerHTML = msgListHtml(); }
+    else if (a === 'open') { view = {...view, name: 'msg', mid: t.dataset.id}; render(); window.scrollTo(0, 0); }
+    else if (a === 'back') { view.name = 'list'; render(); }
+    else if (a === 'tpl' && m) { $('#rTexte').value = bodyFor(m, t.dataset.k); $('#rTexte').focus(); }
+    else if (a === 'send' && m) reply(m, 'send');
+    else if (a === 'mailto' && m) reply(m, 'mailto');
+    else if (a === 'done' && m) patchMsg(m, {statut: 'termine'});
+    else if (a === 'arch' && m) patchMsg(m, {statut: 'archive'});
+    else if (a === 'del' && m) {
+      if (!confirm(`Supprimer définitivement la demande de ${m.nom} ? Elle ne pourra pas être récupérée.`)) return;
+      api(`/api/admin/messages/${m.id}`, {method: 'DELETE'}).then(() => {
+        MSGS = MSGS.filter(x => x.id !== m.id); view.name = 'list'; updBadge(); render(); toast('Demande supprimée.');
+      }).catch(err => err.message !== '401' && toast(err.message, 4000));
+    }
+    else if (a === 'smode') { statsMode = t.dataset.k; render(); }
+  });
+  main.addEventListener('change', e => {
+    const t = e.target, a = t.dataset && t.dataset.mact; if (!a) return;
+    const m = (MSGS || []).find(x => x.id === view.mid);
+    if (a === 'cat') { filt.cat = t.value; $('#msgList').innerHTML = msgListHtml(); }
+    else if ((a === 'statut' || a === 'categorie') && m) patchMsg(m, {[a]: t.value});
+  });
+  main.addEventListener('input', e => {
+    if (e.target.dataset && e.target.dataset.mact === 'q') { filt.q = e.target.value; $('#msgList').innerHTML = msgListHtml(); }
+  });
+
+  /* ---------- Statistiques ---------- */
+  const loadStats = async () => {
+    try { STATS = await api('/api/admin/stats'); STATS._at = Date.now(); if (view.tab === 'stats' && view.name === 'list') render(); }
+    catch (e) { if (e.message !== '401') toast(e.message, 4000); }
+  };
+  const nf = n => Number(n || 0).toLocaleString('fr-FR');
+  const parisDay = ts => new Date(ts).toLocaleDateString('sv-SE', {timeZone: 'Europe/Paris'});
+  const pageLabel = k => k === 'travail' ? 'Accueil (Travail)' : k === 'contact' ? 'Contact' : k === 'collab' ? 'Collab'
+    : ((DATA.projets.find(p => p.slug === k) || {}).titre || k);
+  const refLabel = h => {
+    const map = [[/instagram/, 'Instagram'], [/facebook|fb\./, 'Facebook'], [/^t\.co$|twitter|x\.com/, 'X (Twitter)'], [/tiktok/, 'TikTok'],
+      [/snapchat/, 'Snapchat'], [/whatsapp|wa\.me/, 'WhatsApp'], [/google\./, 'Google'], [/bing\./, 'Bing'], [/linktr/, 'Linktree'], [/youtube/, 'YouTube']];
+    const f = map.find(([re]) => re.test(h)); return f ? f[1] : h;
+  };
+  let regionNames = null; try { regionNames = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (e) {}
+  const topHtml = (title, rows, label) => {
+    const max = Math.max(1, ...rows.map(r => r.v));
+    return `<div class="card top"><h2 style="margin-bottom:6px">${title}</h2>${rows.length ? rows.map(r => `
+      <div><span>${esc(label(r.k))}</span><b>${nf(r.v)}</b><i style="--w:${Math.round(r.v / max * 100)}%"></i></div>`).join('')
+      : '<p class="hint">Pas encore de données.</p>'}</div>`;
+  };
+  const statsHtml = () => {
+    if (!STATS) return '<div class="empty">Chargement des statistiques…</div>';
+    const T = STATS.totaux;
+    const kpi = (l, o, extra = '') => `<div class="kpi"><span>${l}</span><b>${nf(o.visites)}</b><small>visite${o.visites > 1 ? 's' : ''} · ${nf(o.pages)} page${o.pages > 1 ? 's' : ''} vue${o.pages > 1 ? 's' : ''}${extra}</small></div>`;
+    let series;
+    if (statsMode === 'jour') {
+      const m = Object.fromEntries(STATS.parJour.map(r => [r.day, r]));
+      series = Array.from({length: 30}, (_, i) => { const d = parisDay(Date.now() - (29 - i) * 864e5); const r = m[d] || {visites: 0, pages: 0};
+        return {k: d, v: r.visites, p: r.pages, lab: new Date(d + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}), show: (29 - i) % 5 === 0}; });
+    } else {
+      const m = Object.fromEntries(STATS.parMois.map(r => [r.mois, r])); const [y, mo] = parisDay(Date.now()).split('-').map(Number);
+      series = Array.from({length: 12}, (_, i) => { const t = y * 12 + mo - 1 - (11 - i); const k = `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; const r = m[k] || {visites: 0, pages: 0};
+        return {k, v: r.visites, p: r.pages, lab: new Date(k + '-15').toLocaleDateString('fr-FR', {month: 'short'}), show: true}; });
+    }
+    const max = Math.max(1, ...series.map(s => s.v));
+    const bars = series.map(s => { const h = Math.round(s.v / max * 100);
+      return `<div class="b ${s.v ? '' : 'zero'}" style="--h:${h}%" title="${esc(s.lab)} : ${nf(s.v)} visite(s), ${nf(s.p)} page(s) vue(s)">${s.v && (s.v === max || statsMode === 'mois') ? `<em>${nf(s.v)}</em>` : ''}<i style="height:${Math.max(h, s.v ? 3 : 1)}%"></i></div>`; }).join('');
+    const appareils = STATS.appareils, totApp = appareils.reduce((a, r) => a + r.v, 0) || 1;
+    return `
+      <div class="kpis">
+        ${kpi('Aujourd’hui', T.aujourdhui)}${kpi('Hier', T.hier)}${kpi('7 derniers jours', T.j7)}${kpi('30 derniers jours', T.j30)}
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>${statsMode === 'jour' ? 'Visites par jour' : 'Visites par mois'}</h2>
+          <div class="seg"><button data-mact="smode" data-k="jour" aria-pressed="${statsMode === 'jour'}">30 jours</button><button data-mact="smode" data-k="mois" aria-pressed="${statsMode === 'mois'}">12 mois</button></div></div>
+        <div class="bars">${bars}</div>
+        <div class="axis">${series.map(s => `<span>${s.show ? esc(s.lab) : ''}</span>`).join('')}</div>
+      </div>
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><span>Demandes reçues (30 j)</span><b>${nf(STATS.demandes.j30)}</b><small>${nf(STATS.demandes.nouvelles)} à lire</small></div>
+        <div class="kpi"><span>Depuis le lancement</span><b>${nf(T.depuis_debut.visites)}</b><small>visites${T.depuis_debut.premier ? ' depuis le ' + esc(new Date(T.depuis_debut.premier + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})) : ''}</small></div>
+        ${appareils.slice(0, 2).map(r => `<div class="kpi"><span>${esc(r.k)}</span><b>${Math.round(r.v / totApp * 100)} %</b><small>des visites (30 j)</small></div>`).join('')}
+      </div>
+      <div class="tops" style="margin-top:0">
+        ${topHtml('Pages les plus vues (30 j)', STATS.pages, pageLabel)}
+        ${topHtml('D’où viennent les visiteurs (30 j)', STATS.provenances, refLabel)}
+        ${topHtml('Pays (30 j)', STATS.pays, k => (regionNames && regionNames.of(k)) || k)}
+        ${topHtml('Appareils (30 j)', STATS.appareils, k => k)}
+      </div>
+      <p class="hint" style="margin-top:14px">Mesure sans cookie ni bannière, conforme RGPD : un visiteur est compté une fois par jour, sans être suivi d’un jour à l’autre. Vos propres visites, quand vous êtes connecté à l’admin, ne sont pas comptées. Les visiteurs arrivés en tapant l’adresse ou par un lien direct n’apparaissent pas dans « D’où viennent les visiteurs ».</p>`;
+  };
 
   /* ---------- Démarrage ---------- */
   fetch('/api/me', {cache: 'no-store'}).then(r => r.json()).then(j => j.admin ? start() : showLogin()).catch(() => showLogin('Impossible de joindre le serveur.'));

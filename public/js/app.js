@@ -83,7 +83,7 @@
       <form id="cform" class="rv" novalidate>
         <div class="row">
           <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
-          <label>E-mail<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+          <label>E-mail <small>(pour recevoir la réponse)</small><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required></label>
         </div>
         <label>Type de demande
           <select id="f-type" name="type">
@@ -92,9 +92,11 @@
           </select>
         </label>
         <label>Date souhaitée (facultatif)<input id="f-date" name="date" type="date"></label>
-        <label>Message<textarea id="f-msg" name="message" required></textarea></label>
-        <button class="btn" type="submit">Envoyer</button>
+        <label>Message<textarea id="f-msg" name="message" required placeholder="Le projet, le lieu, l'ambiance, vos envies…"></textarea></label>
+        <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit" id="fsend"><span>Envoyer</span></button>
         <p class="note" id="fnote" aria-live="polite"></p>
+        <p class="note legal">Vos informations servent uniquement à répondre à votre demande.</p>
       </form>
     </div></section>`;
 
@@ -117,6 +119,13 @@
     : null;
   const reveal = () => document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
+  /* ----- Mesure d'audience (sans cookie) ----- */
+  let firstHit = true;
+  const sendHit = p => {
+    const body = JSON.stringify({p, r: firstHit ? document.referrer : ''}); firstHit = false;
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', body))) fetch('/api/hit', {method: 'POST', body, keepalive: true}).catch(() => {}); } catch (e) {}
+  };
+
   /* ----- Routeur ----- */
   const route = () => {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -126,7 +135,8 @@
     else if (h === 'collab' && COLLABS.length) { app.innerHTML = viewCollab(); page = 'collab'; document.title = 'Collab — ' + SITE.nom; }
     else if (h === 'contact') { app.innerHTML = viewContact(); page = 'contact'; bindForm(); document.title = 'Contact — ' + SITE.nom; }
     else { app.innerHTML = viewWork(); document.title = SITE.nom + ' — Photographe'; }
-    document.querySelectorAll('[data-link]').forEach(a => a.classList.toggle('on', a.dataset.link === page));
+    document.querySelectorAll('[data-link]').forEach(a => a.classList.toggle('on', a.dataset.link === (proj ? 'travail' : page)));
+    sendHit(page);
     closeMenu();
     window.scrollTo({top: 0, behavior: 'instant'});
     reveal();
@@ -163,19 +173,66 @@
   lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
 
-  /* ----- Formulaire de contact (ouvre la messagerie) ----- */
+  /* ----- Formulaire de contact : envoyé directement dans l'admin de MTO ----- */
+  const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
   const bindForm = () => {
-    const f = document.getElementById('cform'), note = document.getElementById('fnote');
-    f.addEventListener('submit', e => {
+    const f = document.getElementById('cform'), note = document.getElementById('fnote'), btn = document.getElementById('fsend');
+    const t0 = Date.now();
+    f.addEventListener('input', e => e.target.classList.remove('err'));
+    f.addEventListener('submit', async e => {
       e.preventDefault();
-      const nom = f.nom.value.trim(), mail = f.email.value.trim(), msg = f.message.value.trim();
-      [[f.nom, nom], [f.email, /\S+@\S+\.\S+/.test(mail)], [f.message, msg]].forEach(([el, ok]) => el.classList.toggle('err', !ok));
-      if (!nom || !/\S+@\S+\.\S+/.test(mail) || !msg) { note.textContent = 'Merci de remplir votre nom, un e-mail valide et votre message.'; return; }
-      const subject = `[${f.type.value}] Demande de ${nom}`;
-      const body = `${msg}\n\n—\nNom : ${nom}\nE-mail : ${mail}\nType : ${f.type.value}${f.date.value ? '\nDate souhaitée : ' + f.date.value : ''}`;
-      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      note.textContent = `Votre messagerie va s'ouvrir avec le message prêt. Si rien ne s'ouvre, écrivez directement à ${SITE.email}.`;
+      const d = {nom: f.nom.value.trim(), email: f.email.value.trim(), type: f.type.value, date: f.date.value,
+        message: f.message.value.trim(), website: f.website.value, t: Date.now() - t0};
+      const bad = [[f.nom, !!d.nom], [f.email, EMAIL_RE.test(d.email)], [f.message, d.message.length >= 10]].filter(([, ok]) => !ok);
+      bad.forEach(([el]) => el.classList.add('err'));
+      if (bad.length) {
+        note.textContent = !EMAIL_RE.test(d.email) ? 'Indiquez une adresse e-mail valide : c’est là que vous recevrez la réponse.'
+          : 'Merci de remplir votre nom et de décrire votre demande en quelques mots.';
+        bad[0][0].focus(); return;
+      }
+      btn.disabled = true; btn.classList.add('busy'); note.textContent = '';
+      try {
+        const r = await fetch('/api/contact', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          if (j.champ && f[j.champ]) { f[j.champ].classList.add('err'); f[j.champ].focus(); }
+          throw new Error(j.error || 'Envoi impossible pour le moment.');
+        }
+        playSent(d);
+        f.reset();
+      } catch (err) {
+        note.textContent = err.message + (SITE.whatsapp ? ` Vous pouvez aussi écrire sur WhatsApp au ${SITE.whatsapp}.` : '');
+      } finally { btn.disabled = false; btn.classList.remove('busy'); }
     });
+  };
+
+  /* ----- Animation de validation : obturateur, flash, coche ----- */
+  const playSent = d => {
+    const prenom = d.nom.split(/\s+/)[0];
+    const blades = Array.from({length: 8}, (_, k) =>
+      `<g transform="rotate(${k * 45})"><path class="bl" style="--k:${k}" d="M-8 -9 L70 -9 L70 -80 L-8 -80 Z"/></g>`).join('');
+    const el = document.createElement('div');
+    el.className = 'sent'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Demande envoyée');
+    el.innerHTML = `
+      <div class="sent-glow"></div>
+      <div class="sent-in">
+        <div class="sent-mark">
+          <svg class="iris" viewBox="-50 -50 100 100" aria-hidden="true"><defs><clipPath id="irisClip"><circle r="46"/></clipPath></defs>
+            <circle class="iris-ring" r="47"/><g clip-path="url(#irisClip)">${blades}</g></svg>
+          <svg class="check" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><path d="M38 62l15 15 30-33"/></svg>
+        </div>
+        <h2><span class="w"><span>Demande</span></span> <span class="w"><span>envoyée</span></span></h2>
+        <p>Merci ${esc(prenom)}. MTO PICT a bien reçu votre demande « ${esc(d.type)} »${d.date ? ' pour le ' + esc(new Date(d.date + 'T12:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})) : ''} et vous répond très vite à <b>${esc(d.email)}</b>.</p>
+        <button class="btn" type="button">Retour au site</button>
+      </div>
+      <div class="sent-flash"></div>`;
+    document.body.appendChild(el);
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+    const close = () => { el.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => el.remove(), 450); };
+    el.querySelector('button').addEventListener('click', close);
+    el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    setTimeout(() => el.querySelector('button').focus({preventScroll: true}), 1900);
   };
 
   window.addEventListener('hashchange', route);

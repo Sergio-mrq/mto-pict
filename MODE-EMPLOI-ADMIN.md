@@ -40,8 +40,27 @@ Onglet **Collab** :
 Le lien « Collab » apparaît dans le menu du site dès qu'il y a au moins un collaborateur avec une photo.
 Tu peux aussi modifier le petit texte d'introduction en haut de l'onglet.
 
+## Onglet Contact : tes demandes clients
+Quand quelqu'un remplit le formulaire du site, sa demande arrive ici instantanément
+(un badge blanc indique le nombre de nouvelles demandes, la page se met à jour toute seule).
+1. Touche une demande pour l'ouvrir : nom, e-mail, type, date souhaitée, message.
+2. **Répondre** : choisis un modèle (Disponible, Devis, Demander des infos, Pas disponible),
+   ajuste le texte, puis **Envoyer au client** (ou **Ouvrir dans ma messagerie** si l'envoi direct n'est pas activé).
+   Ta réponse est gardée sous le message.
+3. **Statut** (Nouveau, Lu, Répondu, Terminé, Archivé) et **Catégorie** se changent en haut de la demande.
+4. **Marquer comme terminée** quand c'est réglé, **Supprimer** pour l'effacer définitivement.
+5. Les filtres en haut de la liste (À traiter, Nouvelles, Répondues…) et la recherche t'aident à t'y retrouver.
+
+Archivage automatique : une demande lue, répondue ou terminée part aux **Archives** après 30 jours sans activité,
+et les archives sont **supprimées définitivement 30 jours plus tard**. Les nouvelles demandes ne sont jamais archivées toutes seules.
+
+## Onglet Stats
+Visites du site aujourd'hui, hier, sur 7 et 30 jours, graphique par jour (30 jours) ou par mois (12 mois),
+pages les plus vues, provenance des visiteurs (Instagram, TikTok, Google…), pays et appareils.
+Mesure sans cookie : un visiteur compte une fois par jour. Tes propres visites (connecté à l'admin) ne comptent pas.
+
 ## Infos contact
-Onglet **Infos contact** : e-mail, Instagram, ville affichés sur le site.
+Onglet **Infos** : e-mail, Instagram, ville affichés sur le site.
 
 ## À éviter
 - Ne ferme pas la page pendant l'envoi des photos (la barre en bas indique « Envoi… »).

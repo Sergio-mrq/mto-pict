@@ -27,7 +27,8 @@ main{outline:none;min-height:60vh}
   max-width:var(--max);margin:0 auto;padding:28px var(--pad) 0;height:270px}
 .nav{display:flex;gap:30px;margin-top:74px}
 .nav a,.menu a{font:500 22px/1 var(--cond);text-transform:uppercase;letter-spacing:.01em;opacity:1;transition:opacity .2s}
-.nav a:hover,.nav a.on{opacity:.55}
+.nav a,.menu a{opacity:.45}
+.nav a:hover,.nav a.on,.menu a.on,.menu a:hover{opacity:1}
 .brand{position:absolute;left:50%;top:48px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
 .logo{display:flex;align-items:flex-start;line-height:.8}
 .tagline{margin:18px 0 0;display:grid;gap:7px;white-space:nowrap}
@@ -113,12 +114,63 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#fff}
 .btn{justify-self:start;font:500 18px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;background:#fff;color:#000;padding:16px 34px;min-height:50px;transition:opacity .2s}
 .btn:hover{opacity:.82}
 .note{font-size:14px;color:var(--mute);margin:0;min-height:1.4em}
+.note.legal{min-height:0;font-size:13px;color:#666}
+label small{font-size:12px;color:var(--mute)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{position:relative}
+.btn.busy span{opacity:0}
+.btn.busy::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border:2px solid #000;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Animation « demande envoyée » ---------- */
+.sent{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,0);transition:background .35s;padding:24px;overflow:auto}
+.sent.go{background:rgba(0,0,0,.97)}
+.sent.out{opacity:0;transition:opacity .4s}
+.sent-glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60vmax 60vmax at 50% 42%,rgba(255,255,255,.10),transparent 60%)}
+.sent.go .sent-glow{animation:glow 2.4s .9s ease-out forwards}
+@keyframes glow{0%{opacity:0}30%{opacity:1}100%{opacity:.45}}
+.sent-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+.sent.go .sent-flash{animation:flash .55s .62s ease-out}
+@keyframes flash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
+.sent-in{position:relative;text-align:center;max-width:560px;display:grid;justify-items:center;gap:18px}
+.sent-mark{position:relative;width:min(150px,36vw);aspect-ratio:1}
+.sent-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.iris-ring{fill:none;stroke:#fff;stroke-width:1.2;opacity:0}
+.iris .bl{fill:#e8e8e8;stroke:#000;stroke-width:1.2;transform:translateY(-44px);opacity:0}
+.sent.go .iris-ring{animation:ring 1.3s ease forwards}
+@keyframes ring{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.sent.go .iris .bl{animation:shutter 1.25s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes shutter{0%{opacity:1;transform:translateY(-44px) rotate(0)}40%,52%{opacity:1;transform:translateY(0) rotate(24deg)}100%{opacity:0;transform:translateY(-52px) rotate(-6deg)}}
+.check circle{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:330;stroke-dashoffset:330;transform:rotate(-90deg);transform-origin:60px 60px}
+.check path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80}
+.sent.go .check circle{animation:draw .8s 1.05s cubic-bezier(.65,0,.35,1) forwards}
+.sent.go .check path{animation:draw .45s 1.7s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sent h2{font:500 clamp(40px,7vw,72px)/1.05 var(--cond);text-transform:uppercase;margin:10px 0 0;display:flex;gap:0 .25em;flex-wrap:wrap;justify-content:center}
+.sent h2 .w{display:inline-block;overflow:hidden;padding-bottom:.04em}
+.sent h2 .w span{display:inline-block;transform:translateY(110%)}
+.sent.go h2 .w span{animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.sent.go h2 .w:nth-child(1) span{animation-delay:1.55s}.sent.go h2 .w:nth-child(2) span{animation-delay:1.65s}
+@keyframes up{to{transform:none}}
+.sent p,.sent .btn{opacity:0;transform:translateY(12px)}
+.sent p{color:#cfcfcf;font-size:17px;margin:0}
+.sent p b{color:#fff;font-weight:500;word-break:break-all}
+.sent .btn{justify-self:center;margin-top:8px}
+.sent.go p{animation:fade .6s 1.95s ease forwards}.sent.go .btn{animation:fade .6s 2.15s ease forwards}
+@keyframes fade{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .sent *,.sent{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
+  .sent-flash,.iris{display:none}
+}
 
 /* ---------- Pied de page ---------- */
 .foot{text-align:center;padding:90px var(--pad) 46px}
 .totop{font:500 17px/1 var(--cond);text-transform:uppercase;display:inline-block;padding:12px 6px}
 .foot-line{color:var(--mute);font-size:13px;margin:16px 0 0}
 .foot-line a:hover{color:#fff}
+.credit{margin:22px 0 0;font:400 12px/1 var(--cond);text-transform:uppercase;letter-spacing:.14em;color:#5f5f5f}
+.credit a{color:#9a9a9a;border-bottom:1px solid #333;padding-bottom:2px;transition:color .2s,border-color .2s}
+.credit a:hover{color:#fff;border-color:#fff}
 
 /* ---------- Visionneuse ---------- */
 .lb{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pan-y}

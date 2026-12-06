@@ -55,3 +55,19 @@ public/               le site
   images/                       photos d'origine du site
   _headers                      règles de cache
 ```
+
+## Boîte de réception et statistiques
+Rien à installer : la base de données (demandes de contact + statistiques) est un « Durable Object »
+créé automatiquement au déploiement, et l'archivage tourne tous les jours à 3 h (tâche planifiée déclarée dans wrangler.jsonc).
+
+## (Facultatif) Envoyer les réponses directement depuis l'admin
+Sans réglage, le bouton de réponse ouvre la messagerie de MTO avec le texte prêt.
+Pour que l'admin envoie lui-même l'e-mail au client (et prévienne MTO par e-mail à chaque nouvelle demande) :
+1. Créer un compte gratuit **Brevo** (300 e-mails/jour) → Expéditeurs → ajouter et valider l'adresse d'envoi
+   (idéalement une adresse du nom de domaine du site).
+2. Brevo → SMTP & API → créer une clé API.
+3. Cloudflare → Worker mto-pict → Paramètres → Variables et secrets :
+   - Secret `BREVO_API_KEY` = la clé API
+   - Texte `MAIL_FROM` = `MTO PICT <adresse-validée@exemple.fr>`
+   → Déployer. Le bouton « Envoyer au client » apparaît dans l'admin.
+(Alternative : Resend, avec le secret `RESEND_API_KEY` ; il exige un nom de domaine vérifié.)
